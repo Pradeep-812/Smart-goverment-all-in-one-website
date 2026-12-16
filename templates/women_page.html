@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tamil Nadu Women-Friendly Initiatives</title> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f6efe6;
+            color: #333;
+        }
+
+        /* NAVBAR */
+       @media screen and (max-width: 600px) {
+    .navbar {
+        padding: 10px 20px;  /* Reduced padding for mobile to prevent overflow */
+    }
+    .nav-links {
+        margin-right: 0;  /* Removed large margin for better fit */
+    }
+    .nav-links a {
+        margin-left: 20px;  /* Adjusted spacing */
+        font-size: 16px;    /* Smaller font on mobile */
+    }
+    .logo-area img {
+        width: 50px;  /* Smaller logo on mobile */
+    }
+    .logo-area h2 {
+        font-size: 18px;  /* Adjusted text size */
+    }
+    .category-grid {
+        grid-template-columns: 1fr;  /* Single column on mobile for better scrolling */
+    }
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%; 
+    background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px;
+    z-index: 50;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-area h2 {
+    margin-left: 20px; 
+    text-align: center;
+    cursor: pointer;
+}
+
+.logo-area img {
+    z-index: 10;  /* Fixed: Added valid z-index value (lower than navbar's 50) */ 
+    width: 130px;
+    margin-left: -40px;
+    margin-right: 2px;
+}
+
+.nav-links {
+    margin-right: 200px;
+}
+
+.nav-links a {
+    margin-left: 40px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    font-size: 20px;
+}
+        /* HERO SECTION */
+        .hero {
+            margin-top:130px;
+            display: flex;
+            padding: 60px 40px;
+            background-color: #f6efe6;
+        }
+
+        .hero-text {
+            width: 100%;
+            margin-left: 80px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            margin-right: 200px;
+
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-right: 200px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+
+        .slideshow {
+    width: 550px;
+    height: 430px;
+    position: relative;
+    border-radius: 20px;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    margin-right: 100px;
+    position: absolute;
+    opacity: 0;
+    animation: slideShow 12s infinite;
+}
+
+.slideshow img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.slideshow img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.slideshow img:nth-child(3) {
+    animation-delay: 8s;
+}
+
+@keyframes slideShow {
+    0% {
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.notice-img img {
+    width: 600px;
+    position: absolute;
+    margin-left: -100px;
+    margin-right: 200px;
+    border-radius: 20px;
+}
+        /* CATEGORIES */
+        .categories {
+            padding: 50px 40px;
+        }
+
+        .categories h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #e8dfd3;
+            padding: 20px;
+            border-radius: 10px;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+        .card h3 a{
+            text-decoration:none;
+            color: black;
+            transition: 0.5s;
+        }
+        .card:hover{
+            padding: 30px;
+
+        }
+        .card h3 {
+            margin-top: 0;
+        }
+        .card h3:hover{
+            font-size: 20px;
+            }
+        .user-menu {
+    
+    position: relative;
+    display: inline-block;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.user-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.arrow {
+    font-size: 12px;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    min-width: 140px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.user-dropdown a:hover {
+    background: #f2f2f2;
+}
+/* FOOTER */
+        .footer {
+    background: whitesmoke;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+}
+
+.footer div {
+    display: grid;
+}
+
+.footer a {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    transition: 1.0s;
+    margin-top: 20px;
+}
+
+.footer a:hover {
+    font-size: 22px;
+}
+
+.footer h4 {
+    margin-bottom: 15px;
+}
+    </style> 
+</head>
+
+<body> 
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+    <div class="logo-area">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBUU5qNsL-36vlbYc2zBeaZvEKfacqHpN81klPbCX8Jw&s=10" alt="TN Logo">
+        <h2>GOVERNMENT OF<br>TAMIL NADU</h2>
+    </div>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+                {% if username %}
+                <div class="user-menu">
+                    <div class="user-trigger" onclick="toggleMenu()">
+                        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="user-icon">
+                        <span class="user-name">{{ username }}</span>
+                        <span class="arrow">▼</span>
+                    </div>
+    <div class="user-dropdown" id="userDropdown">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+{% else %}
+<a href="/">Login</a>
+{% endif %}
+        <a href="/home">Services</a>
+        <a href="#">About</a>
+        <a href="/help">Help</a>
+    </nav></header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>BREAKING BARRIERS:<br>Tamil Nadu Women-Friendly Initiatives</h1>
+            <p>
+                The Government of Tamil Nadu has introduced several welfare schemes
+                to support women in education, employment, safety, mobility, and
+                financial independence. This platform helps spread awareness so
+                every eligible woman can benefit.Through initiatives such as the Pudhumai Penn Scheme, Free Education Support, Women Self-Help Groups (SHGs), Transgender Welfare Programs, and the 181 Women’s Helpline, Tamil Nadu continues to break social and economic barriers.
+            </p> 
+        </div>
+
+        <section class="slider">
+    <div class="notice-img">
+        <div class="slideshow">
+            <img src="https://image2url.com/r2/default/images/1771316419513-08765999-f8ab-41c0-963d-a255efa528a8.jpeg" alt="Image 1">
+            <img src="https://image2url.com/r2/default/images/1771317884197-1e73311e-f7f2-48ca-86c7-d394807ff02b.webp" alt="Image 2">
+            <img src="https://image2url.com/r2/default/images/1771317993798-3abbf609-07a9-4b87-b9a2-72e91d150180.jpg" alt="Image 3">
+        </div>
+    </div>
+</section>
+    </section>
+
+    <!-- WOMEN CATEGORIES -->
+    <section class="categories">
+        <h2>WOMEN’S CATEGORIES</h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <h3><a href="https://kmut.tn.gov.in/index.html">Kalaignar Magalir Urimai Thogai Scheme</a></h3>
+                <p>
+                    Provides &#8377; 1000  per month to promote financial independance and support family welfare.   
+                    
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn">Moovalur Ramamirtham Ammaiyar Scheme</a></h3>
+                <p>
+                    Financial assistance to encourage higher education and reduce
+                    school dropout among girls.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tnsocialwelfare.tn.gov.in/en/specilisationswomen-welfare/free-travel-for-women-in-government-buses"> Free Bus Travel Scheme</a></h3>
+                <p>
+                    Allows women to travel free of cost in government town buses
+                    across Tamil Nadu.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="">Destitute Widow /Deserted Woman Pension Scheme</a></h3>
+                <p>
+                    To provide financial assistance to women who are widowed,abandoned,or deserted by their husband. 
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/marriage-assistance-schemes">Marriage Assistance Schemes</a></h3>
+                <p>
+                    Financial and gold assistance for economically weaker women,
+                    including widow remarriage schemes.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="">Working Women Hostels</a></h3>
+                <p>
+                    Safe and affordable accommodation facilities for working women
+                    in cities and industrial areas.
+                </p>
+            </div>
+
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div>
+            <h4>Our Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Careers</a>
+        </div>
+
+        <div>
+            <h4>Contact</h4>
+            <p>Anna Nagar West, Chennai</p>
+            <p>+91 91500 74448</p>
+            <p>tn.gov.in</p>
+        </div>
+    </footer>
+    <script>
+function toggleMenu() {
+    const menu = document.getElementById("userDropdown");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// close dropdown if clicked outside
+document.addEventListener("click", function(e) {
+    const userMenu = document.querySelector(".user-menu");
+    if (userMenu && !userMenu.contains(e.target)) {
+        document.getElementById("userDropdown").style.display = "none";
+    }
+});
+</script>
+</body>
+</html>

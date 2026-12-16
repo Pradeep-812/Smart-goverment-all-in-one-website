@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Government of Tamil Nadu — Unified Professional Design System
+   Preserves existing HTML structure & selectors while upgrading colors,
+   connector navigation, typography, elevation, and interactive states.
+   ========================================================================== */
+
+:root {
+    --gov-navy: #0f2942;
+    --gov-navy-dark: #091b2c;
+    --gov-navy-light: #1b365d;
+    --gov-accent: #1d4ed8;
+    --gov-accent-hover: #1e40af;
+    --gov-gold: #d97706;
+    --gov-gold-light: #fef3c7;
+    --gov-teal: #0f766e;
+    --gov-bg: #f4f6f9;
+    --gov-surface: #ffffff;
+    --gov-surface-alt: #f8fafc;
+    --gov-border: #e2e8f0;
+    --gov-border-strong: #cbd5e1;
+    --gov-text: #1e293b;
+    --gov-text-muted: #64748b;
+    --gov-shadow-sm: 0 1px 3px rgba(15, 41, 66, 0.08);
+    --gov-shadow-md: 0 4px 16px rgba(15, 41, 66, 0.08);
+    --gov-shadow-lg: 0 12px 32px rgba(15, 41, 66, 0.12);
+    --gov-radius-sm: 8px;
+    --gov-radius-md: 12px;
+    --gov-radius-lg: 16px;
+    --gov-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background-color: var(--gov-bg);
+    color: var(--gov-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Connector Navigation (Navbar) --- */
+.navbar {
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gov-border) !important;
+    box-shadow: var(--gov-shadow-sm);
+    transition: box-shadow var(--gov-transition);
+}
+
+.navbar::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gov-navy) 0%, var(--gov-accent) 50%, var(--gov-gold) 100%);
+}
+
+.logo-area h2 {
+    color: var(--gov-navy) !important;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links a {
+    position: relative;
+    color: var(--gov-text) !important;
+    font-weight: 600;
+    font-size: 15px !important;
+    padding: 8px 14px;
+    border-radius: var(--gov-radius-sm);
+    text-decoration: none;
+    transition: color var(--gov-transition), background-color var(--gov-transition), transform var(--gov-transition);
+    margin-left: 8px !important;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 4px;
+    height: 2px;
+    background: var(--gov-accent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--gov-transition);
+    border-radius: 2px;
+}
+
+.nav-links a:hover {
+    color: var(--gov-accent) !important;
+    background-color: rgba(29, 78, 216, 0.06);
+    font-size: 15px !important;
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
+}
+
+/* --- Cards, Containers & Sections --- */
+.notification,
+.card,
+.scheme-card,
+.section-box,
+.form-container,
+.about-card,
+.help-card {
+    background: var(--gov-surface);
+    border: 1px solid var(--gov-border);
+    border-radius: var(--gov-radius-lg);
+    box-shadow: var(--gov-shadow-md);
+    transition: transform var(--gov-transition), box-shadow var(--gov-transition);
+}
+
+/* --- Buttons --- */
+button,
+.btn,
+input[type="submit"] {
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: var(--gov-radius-sm);
+    transition: background-color var(--gov-transition), transform var(--gov-transition), box-shadow var(--gov-transition);
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 41, 66, 0.15);
+}
+
+/* --- Form Inputs --- */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+    font-family: inherit;
+    border: 1px solid var(--gov-border-strong);
+    border-radius: var(--gov-radius-sm);
+    background-color: var(--gov-surface);
+    color: var(--gov-text);
+    transition: border-color var(--gov-transition), box-shadow var(--gov-transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--gov-accent);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}

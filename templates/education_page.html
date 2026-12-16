@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tamil Nadu Education Schemes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f6efe6;
+            color: #333;
+        }
+
+        /* NAVBAR */
+       @media screen and (max-width: 600px) {
+    .navbar {
+        padding: 10px 20px;  /* Reduced padding for mobile to prevent overflow */
+    }
+    .nav-links {
+        margin-right: 0;  /* Removed large margin for better fit */
+    }
+    .nav-links a {
+        margin-left: 20px;  /* Adjusted spacing */
+        font-size: 16px;    /* Smaller font on mobile */
+    }
+    .logo-area img {
+        width: 50px;  /* Smaller logo on mobile */
+    }
+    .logo-area h2 {
+        font-size: 18px;  /* Adjusted text size */
+    }
+    .category-grid {
+        grid-template-columns: 1fr;  /* Single column on mobile for better scrolling */
+    }
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px;
+    z-index: 50;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-area h2 {
+    margin-left: 20px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.logo-area img {
+    z-index: 10;  /* Fixed: Added valid z-index value (lower than navbar's 50) */
+    width: 70px;
+    margin-right: 15px;
+}
+
+.nav-links {
+    margin-right: 200px;
+}
+
+.nav-links a {
+    margin-left: 40px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    font-size: 20px;
+}
+        /* HERO SECTION */
+        .hero {
+            margin-top:130px;
+            display: flex;
+            padding: 60px 40px;
+            background-color: #f6efe6;
+        }
+
+        .hero-text {
+            width: 100%;
+            margin-left: 80px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            margin-right: 200px;
+
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-right: 200px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn-primary {
+            background-color: #000;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background-color: #ddd;
+            
+            border: none;
+            cursor: pointer;
+        }
+        .slideshow {
+    width: 550px;
+    height: 430px;
+    position: relative;
+    border-radius: 20px;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    margin-right: 100px;
+    position: absolute;
+    opacity: 0;
+    animation: slideShow 9s infinite;
+}
+
+.slideshow img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.slideshow img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.slideshow img:nth-child(3) {
+    animation-delay: 12s;
+}
+
+@keyframes slideShow {
+    0% {
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.notice-img img {
+    width: 600px;
+    position: absolute;
+    margin-left: -100px;
+    margin-right: 200px;
+    border-radius: 20px;
+}
+        /* CATEGORIES */
+        .categories {
+            padding: 50px 40px;
+        }
+
+        .categories h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #e8dfd3;
+            padding: 20px;
+            border-radius: 10px;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+        .card h3 a{
+            text-decoration:none;
+            color: black;
+            transition: 2.0s;
+        }
+        .card:hover{
+            padding: 30px;
+
+        }
+        .card h3 {
+            margin-top: 0;
+        }
+        .card h3:hover{
+            font-size: 20px;
+            }
+        .user-menu {
+    
+    position: relative;
+    display: inline-block;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.user-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.arrow {
+    font-size: 12px;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    min-width: 140px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.user-dropdown a:hover {
+    background: #f2f2f2;
+}
+/* FOOTER */
+        .footer {
+    background: whitesmoke;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+}
+
+.footer div {
+    display: grid;
+}
+
+.footer a {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    transition: 1.0s;
+    margin-top: 20px;
+}
+
+.footer a:hover {
+    font-size: 22px;
+}
+
+.footer h4 {
+    margin-bottom: 15px;
+}
+    </style>
+</head>
+
+<body> 
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+    <div class="logo-area">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBUU5qNsL-36vlbYc2zBeaZvEKfacqHpN81klPbCX8Jw&s=10" alt="TN Logo">
+        <h2>GOVERNMENT OF<br>TAMIL NADU</h2>
+    </div>
+   <nav class="nav-links">
+    <a href="/">Home</a>
+                {% if username %}
+                <div class="user-menu">
+                    <div class="user-trigger" onclick="toggleMenu()">
+                        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="user-icon">
+                        <span class="user-name">{{ username }}</span>
+                        <span class="arrow">▼</span>
+                    </div>
+    <div class="user-dropdown" id="userDropdown">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+{% else %}
+<a href="/">Login</a>
+{% endif %}
+        <a href="#categories">Services</a>
+        <a href="#">About</a>
+        <a href="#">Help</a>
+    </nav></header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>VISIONARY YOUTH:<br>Tamil Nadu Educational Connect</h1>
+            <p>
+                Tamil Nadu offers a wide range of educational schemes designed to support both school and college students by ensuring equal access to quality education. These schemes provide financial assistance, scholarships, free educational materials, hostels, laptops, bicycles, uniforms, and fee concessions to reduce the burden on students and their families. Special focus is given to students from economically weaker sections, first-generation learners, girls, and differently-abled students. By supporting students at every stage of learning, these initiatives aim to improve enrollment, reduce dropout rates, and empower young minds to build a skilled and inclusive future for Tamil Nadu.
+            </p> 
+        </div>
+
+        <section class="slider">
+    <div class="notice-img">
+        <div class="slideshow">
+            <img src="https://image2url.com/r2/default/images/1771393961713-5952145b-970a-4d33-b243-62c2e45be9ae.gif" alt="Image 1">
+            <img src="https://image2url.com/r2/default/images/1771394947273-9ffc4b09-5cb1-4250-8443-0cdd9b6c073b.jpeg" alt="Image 2">
+            <img src="https://image2url.com/r2/default/images/1771395675283-07c0f2d8-a232-4462-83bc-adabd0df2698.jpg" alt="Image 3">
+        </div>
+    </div>
+</section>
+    </section>
+
+    <!-- EDUCATION CATEGORIES -->
+    <section class="categories">
+        <h2>EDUCATION'S CATEGORIES</h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <h3><a href="https://www.govtschemes.in/tamil-nadu-ulagam-ungal-kaiyil-scheme">Ulagam Ungal Kaiyil Scheme</a></h3>
+                <p>
+                    Provides free laptops to eligible final-year college students across Tamil Nadu to support digital learning, improve access to online education, and develop computer skills.  
+                    
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn">Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme</a></h3>
+                <p>
+                    Offers &#8377;1,000 per month financial assistance to eligible girl students from Tamil Nadu government or aided schools who pursue higher education, helping them complete graduation without financial barriers.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/tamil-pudhalvan">Tamizh Pudhalvan Scheme </a></h3>
+                <p>
+                    Similar to the Pudhumai Penn Scheme but for eligible boys, providing &#8377;1,000 per month to support educational expenses from higher secondary through college or diploma courses, strengthening continued education.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://samagrashiksha.tnschools.gov.in/">Samagra Shiksha (Comprehensive School Education Program)</a></h3>
+                <p>
+                    A major program funded and fully supported by the Tamil Nadu government to strengthen school education infrastructure, learning resources, and foundational learning across government schools. 
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tnsocialwelfare.tn.gov.in/en/specilisationsnutritious-meal-programme/chief-ministers-breakfast-scheme">Chief Minister’s Breakfast Scheme</a></h3>
+                <p>
+                    Provides free nutritious breakfast to primary school students (especially Classes 1–5), encouraging regular attendance and addressing early childhood nutrition to support learning.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tn.gov.in/scheme_list.php?dep_id=NA==">Free Bicycle / Transport Support Initiatives</a></h3>
+                <p>
+                   Government continues schemes that provide transport assistance such as bicycles or passes to students from rural or remote areas, making it easier and safer for them to attend school regularly. 
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://samagrashiksha.tnschools.gov.in/">Ennum Ezhuthum (Foundational Literacy & Numeracy Program)</a></h3>
+                <p>
+                   Focused on strengthening basic reading, writing, and arithmetic skills for primary students, helping reduce learning gaps in early classes and building a strong foundation for future learning. 
+                </p>
+            </div>
+
+
+            <div class="card">
+                <h3><a href="https://illamthedikalvi.tnschools.gov.in/">Illam Thedi Kalvi (Home-Based Learning Support)</a></h3>
+                <p>
+                   A volunteer-supported initiative offering after-school learning assistance and homework support, especially for students who need extra help bridging learning gaps.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://samagrashiksha.tnschools.gov.in/">School Digital Infrastructure Upgrades (Smart Classrooms & Hi-Tech Labs)</a></h3>
+                <p>
+                   The government is expanding smart classrooms and modern digital labs in government schools, giving students access to interactive learning tools and technology-based education.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tn.gov.in/scheme_list.php?dep_id=NA==">Higher Education Awareness Drive (Uyarkalviye Engal Illaku)</a></h3>
+                <p>
+                   State-run awareness programs for Class 11 students and parents that explain higher education options, scholarships, and career pathways to encourage continued study after school.
+                </p>
+            </div>
+
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div>
+            <h4>Our Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Careers</a>
+        </div>
+
+        <div>
+            <h4>Contact</h4>
+            <p>Anna Nagar West, Chennai</p>
+            <p>+91 91500 74448</p>
+            <p>tn.gov.in</p>
+        </div>
+    </footer>
+    <script>
+function toggleMenu() {
+    const menu = document.getElementById("userDropdown");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// close dropdown if clicked outside
+document.addEventListener("click", function(e) {
+    const userMenu = document.querySelector(".user-menu");
+    if (userMenu && !userMenu.contains(e.target)) {
+        document.getElementById("userDropdown").style.display = "none";
+    }
+});
+</script>
+</body>
+</html>

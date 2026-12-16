@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tamil Nadu Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .left {
+            width: 50%;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .left img {
+            width: 300px;
+            max-width: 80%;
+        }
+
+        .right {
+            width: 50%;
+            background: linear-gradient(135deg, #091b2c 0%, #1b365d 60%, #1d4ed8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background-color: white;
+            padding: 42px 36px;
+            width: 370px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(9, 27, 44, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .login-box h2 {
+            margin-bottom: 10px;
+        }
+
+        .login-box p {
+            margin-bottom: 25px;
+            color: gray;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background-color: #1b365d;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .login-box button:hover {
+            background-color: #132744;
+        }
+
+        .forgot {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .forgot a {
+            text-decoration: none;
+            color: #555;
+        }
+
+        #msg {
+            margin-top: 10px;
+            font-size: 14px;
+            color: red;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBUU5qNsL-36vlbYc2zBeaZvEKfacqHpN81klPbCX8Jw&s=10" alt="Tamil Nadu Logo">
+    </div>
+
+    <div class="right">
+        <div class="login-box">
+            <h2>LOGIN</h2>
+            <p>Please enter your details</p>
+
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Username" required>
+
+                <div style="position: relative; margin-bottom:20px;">
+                    <input type="password" id="password" placeholder="Password" required 
+                        style="width:100%; padding:12px 40px 12px 12px; border-radius:25px; border:1px solid #ccc; outline:none;">
+
+                    <span onclick="togglePassword()" 
+                        style="position:absolute; right:15px; top:30%; transform:translateY(-50%); cursor:pointer; font-size:18px;">
+                        👁️‍🗨️
+                    </span>
+                </div>
+
+                <button type="submit">Login</button>
+
+                <div id="msg"></div>
+
+                <div class="forgot">
+                    <a href="#">Forgot Password?</a><br><br>
+                    <a href="/register-page">Create an account</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    var pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value
+        })
+    })
+    .then(async res => {
+        const data = await res.json();
+        if (!res.ok) throw data;
+        return data;
+    })
+    .then(data => {
+        window.location.href = "/";
+        
+    })
+    .catch(err => {
+        document.getElementById("msg").innerText = err.message || "Invalid login ❌";
+    });
+});
+</script>
+
+</body>
+</html>

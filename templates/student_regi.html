@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government of Tamil Nadu – Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    background-color: #f4f6f9;
+    min-height: 100vh;
+}
+/* HEADER */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px;
+    z-index: 50;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+.logo-area img {
+    width: 70px;
+    margin-right: 15px;
+}
+.logo-area h2 {
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.nav-links {
+    margin-right: 200px;
+}
+
+.nav-links a {
+    margin-left: 40px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    font-size: 20px;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 600px) {
+    .navbar {
+        padding: 10px 20px;
+    }
+
+    .nav-links {
+        margin-right: 0;
+    }
+
+    .nav-links a {
+        margin-left: 20px;
+        font-size: 16px;
+    }
+
+    .logo-area img {
+        width: 50px;
+    }
+
+    .logo-area h2 {
+        font-size: 18px;
+    }
+}
+
+/* HERO */
+.hero {
+    background: #f3e6d8;
+    padding: 60px 40px;
+    margin-top: 100px; 
+}
+
+.hero-text h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-size: 18px;
+    color: #555;
+}
+
+/* FORM */
+.form-section {
+    padding: 40px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.form-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    background: #fff;
+    padding: 25px;
+    margin-bottom: 25px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+.form-group h3 {
+    margin-bottom: 15px;
+    color: #444;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.name-row {
+    display: flex;
+    gap: 20px;
+}
+
+.name-row input {
+    width: 100%;
+}
+
+.row,.row1,.row2,.row3,.row4,.row5 {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 25px;
+}
+
+/* Left side */
+.field-box {
+    flex: 2;
+}
+
+.field-box label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.field-box input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Right side */
+.upload-box {
+    flex: 1;
+    padding: 15px;
+    border-radius: 10px;
+    background: #fff;
+    margin-top: 20px;
+    box-shadow: 0 0 10px #ddd;
+    text-align: center;
+}
+
+.upload-box label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 1px;
+    font-weight: bold;
+}
+
+.category-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+/* options row */
+.category-options {
+    display: flex;
+    gap: 50px;
+    margin-bottom: 15px;
+}
+
+.category-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* other disability */
+.other-disability {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.other-disability input[type="text"] {
+    padding: 6px;
+    width: 220px;
+}
+
+.other-disability label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.percentage-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.radio-row {
+    display: flex;
+    gap: 40px;
+    margin-top: 8px;
+}
+.radio-row label{
+    display: flex;
+    margin-left: 10px;
+    gap: 10px;
+}
+.radio-row input{
+    width: 20px;
+    height: 15px;
+}
+
+.certificate-upload input[type="file"] {
+    width: 300px;
+    padding: 4px;
+}
+small{
+    font-size: 15px;
+}
+
+/* percentage */
+.percentage-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.percent-input {
+    width: 80px;
+    padding: 6px;
+}
+
+/* certificate */
+.certificate-radio {
+    margin-bottom: 15px;
+}
+
+.certificate-radio label {
+    margin-right: 25px;
+}
+
+.certificate-upload input {
+    margin-top: 8px;
+}
+
+.edu-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.edu-left {
+  width: 65%;
+}
+
+.edu-right {
+  width: 30%;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+}
+
+.edu-left input,
+.edu-right input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+}
+
+/* 10th & 12th labels bold */
+.tenth-left label,
+.tenth-right label,
+.twelfth-left label,
+.twelfth-right label {
+  font-weight: 700;
+}
+
+.tenth-right label,
+.twelfth-right label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+
+
+
+/* BUTTONS */
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+
+
+button {
+    padding: 12px 30px;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #777;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+footer {
+    background: #ddd;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+
+    </style>
+</head>
+<body>
+    
+
+<!-- HEADER -->
+<header class="navbar">
+    <div class="logo-area">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBUU5qNsL-36vlbYc2zBeaZvEKfacqHpN81klPbCX8Jw&s=10" alt="TN Logo">
+        <h2>GOVERNMENT OF<br>TAMIL NADU</h2>
+    </div>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="#categories">Services</a>
+        <a href="#" onclick="openLogin()" class="login-link">Login</a>
+        <a href="#">About</a>
+        <a href="#">Help</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Registration Portal</h1>
+        <p>Apply for Tamil Nadu Government schemes easily and securely.</p>
+    </div>
+</section>
+
+<!-- FORM SECTION -->
+<section class="form-section">
+    <h2>Registration Form</h2>
+
+<label>Registration Type*</label>
+<select id="regType" onchange="goToRegistration()" required>
+    <option value="">Select</option>
+    <option value="student">Student Registration</option>
+    <option value="general">General Registration</option>
+</select>
+<form action="/register/student" method="POST" enctype="multipart/form-data">
+
+        <!-- BASIC DETAILS -->
+ <div class="form-group">
+            <h3>1. Basic Personal Details</h3>
+
+            <label>Full Name*</label>
+
+            <div class="name-row">
+                <input type="text" name="firstName" placeholder="First Name" required>
+                <input type="text" name="lastName" placeholder="Last Name" required>
+            </div>
+
+            <label>Date of Birth*</label>
+            <input type="date" name="dob" required>
+
+            <label>Age*</label>
+            <input type="text" name="age" required>
+
+            <label>Gender*</label>
+            <select name="gender">
+                <option>Select</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Other</option>
+            </select>
+
+            <label>Mobile Number*</label>
+            <input type="tel" name="mobile" required>
+
+            <label>Email Address*</label>
+            <input type="email" name="email" required>
+
+            <label>Occupation*</label>
+            <input type="text" name="occupation" required>
+
+            <label>Father's Name*</label>
+            <input type="text" name="father" required>
+
+            <label>Mother's Name*</label>
+            <input type="text" name="mother" required>
+
+            <label>Father/Mother Occupation*</label>
+            <input type="text" name="parentOccupation" required>
+
+            <label>Category*</label>
+            <select name="category">
+                <option>Select</option>
+                <option>OC</option>
+                <option>SC</option>
+                <option>ST</option>
+                <option>BC</option>
+                <option>MBC</option>
+                <option>DNC</option>
+                <option>Others</option>
+            </select>
+
+            
+        </div>
+
+        <!-- IDENTITY DETAILS -->
+        <div class="form-group">
+            <h3>2. Identity Details</h3>
+
+            <div class="identity-container">
+                <!-- ROW 1 -->
+                <div class="row1">
+                    <div class="field-box">
+                        <label>Full Name(As per Aadhar)*</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+
+                <div class="upload-box">
+                    <label>Upload Photograph*</label>
+                    <input type="file" accept="image/*" required>
+                </div>
+            </div>
+            </div>
+                
+                <!-- ROW 2 -->
+                <div class="row2">
+                    <div class="field-box">
+                        <label>Aadhaar Number*</label>
+                        <input type="text" placeholder="Enter Aadhaar Number" required>
+                    </div>
+
+                    <div class="upload-box">
+                        <label>Upload Aadhaar*</label>
+                        <input type="file" accept="image/*" required>
+                    </div>
+                </div>
+                 <div class="row2">
+                    <div class="field-box">
+                        <label>10th Roll no:</label>
+                        <input type="text" placeholder="Enter Roll no :" required>
+                    </div>
+
+                    <div class="upload-box">
+                        <label>Upload 10th Marksheet: </label>
+                        <input type="file" accept="image/*" required>
+                    </div>
+                </div> 
+                <div class="row2">
+                    <div class="field-box">
+                        <label>12th Roll no:</label>
+                        <input type="text" placeholder="Enter Roll no:" required>
+                    </div>
+
+                    <div class="upload-box">
+                        <label>Upload 12th Marksheet</label>
+                        <input type="file" accept="image/*" required>
+                    </div>
+                </div> 
+                 <div class="row2">
+                    <div class="field-box">
+                        <label>Community Certificate Number</label>
+                        <input type="text" placeholder="Enter Community Certificate number:" required>
+                    </div>
+
+                    <div class="upload-box">
+                        <label>Upload Community Certificate</label>
+                        <input type="file" accept="image/*" required>
+                    </div>
+                </div>
+                 <div class="row2">
+                    <div class="field-box">
+                        <label>Income Certificate Number</label>
+                        <input type="text" placeholder="Enter Aadhaar Number" required>
+                    </div>
+
+                    <div class="upload-box">
+                        <label>Income certificate*</label>
+                        <input type="file" accept="image/*" required>
+                    </div>
+                </div>
+
+                 <div class="row2">
+                    <div class="field-box">
+                        <label>Birth Certificate numer*</label>
+                        <input type="text" placeholder="Enter Birth Certificate Number" required>
+                    </div>
+
+                    <div class="upload-box">
+                        <label>Upload Birth Certificate*</label>
+                        <input type="file" accept="image/*" required>
+                    </div>
+                </div>
+               
+
+
+                <!-- ROW 5 -->
+                <div class="row5">
+                    <div class="field-box">
+                        <label>Signature*</label>
+                        <input type="text" placeholder="Applicant Signature" required>
+                    </div>
+
+                    <div class="upload-box">
+                        <label>Upload Signature*</label>
+                        <input type="file" accept="image/*" required>
+                    </div>
+                </div>
+        </div>
+        
+        <!-- 3. Category -->
+        <div class="category-card">
+            <h3>3. Category</h3>
+
+            <div class="category-options">
+                <label><input type="checkbox"> Locomotive</label>
+                <label><input type="checkbox"> Visual</label>
+                <label><input type="checkbox"> Deaf&nbsp;&&nbsp;dumb</label>
+            </div>
+
+            <div class="other-disability">
+                <label><input type="checkbox">Other</label>
+                <input type="text" placeholder="Other Disability">
+            </div>
+
+            <div class="percentage-box">
+                <label>Percentage of disability</label>
+                <input type="text" class="percent-input">
+                <span>%</span>
+            </div>
+    
+            <div class="certificate-radio">
+            <label>Certificate Attached</label>
+
+            <div class="radio-row">
+                <label><input type="radio" name="certificate">Yes</label>
+                <label><input type="radio" name="certificate">No</label>
+            </div>
+            </div>
+            <small>
+                Disability Certificate (Document size maximum 2MB, .jpg, .png, .pdf)
+            </small>
+            <div class="upload-box">
+                <label>Upload Disability Certificate*</label>
+                <input type="file" accept="image/*" required>
+            </div>
+        </div>
+
+        <!-- ADDRESS DETAILS -->
+        <div class="form-group">
+            <h3>4. Address Details</h3>
+
+            <label>State*</label>
+            <input type="text" required>
+        
+            <label>District*</label>
+            <input type="text" required>
+            <label>City / Village*</label>
+            <input type="text" required>
+
+            <label>Pincode*</label>
+            <input type="text"required>
+        </div>
+
+        <!-- LOGIN DETAILS -->
+        <div class="form-group">
+            <h3>5. Account Login Details</h3>
+
+            <label>Username / Mobile Number*</label>
+            <input type="text" name="username" required>
+
+            <label>Password*</label>
+           <input type="password" name="password" required>
+            <label>Confirm Password*</label>
+            <input type="password" required>
+        </div>
+
+        <!-- CONSENT -->
+        <div class="form-group">
+            <h3>6. Verification & Consent</h3>
+
+            <label><input type="checkbox" required> Agree to Terms & Conditions*</label>
+            <label><input type="checkbox"required> Agree to Privacy Policy*</label>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="button-group">
+            <button type="submit">Register</button>
+            <button type="reset" class="secondary">Reset</button>
+        </div>
+
+        <p class="login-link">Already have an account*? <a href="#">Login*</a></p>
+
+    </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© Government of Tamil Nadu | tn.gov.in</p>
+</footer>
+<script>
+function goToRegistration() {
+    const type = document.getElementById("regType").value;
+    if (type === "general") {
+        window.location.href = "/register-page";   // go to main registration page
+    }
+}
+
+window.onload = function () {
+    const savedType = localStorage.getItem("registrationType");
+    const select = document.getElementById("regType");
+
+    if (savedType && select) {
+        select.value = savedType;
+    }
+};
+</script>
+</body>
+</html>

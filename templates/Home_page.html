@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government of Tamil Nadu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 50px;
+    z-index: 50;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-area h2 {
+    margin-left: 20px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.logo-area img {
+    z-index: 10;  /* Fixed: Added valid z-index value (lower than navbar's 50) */
+    width: 70px;
+    margin-right: 15px;
+}
+
+.nav-links {
+    margin-right: 200px;
+}
+
+.nav-links a {
+    margin-left: 40px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    font-size: 20px;
+}
+
+.slider {
+    margin-top: 100px;  /* Ensures content doesn't overlap fixed navbar */
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    width: 300%;
+    animation: slide 15s infinite;
+}
+
+.slides img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+@keyframes slide {
+    0%, 10% { transform: translateX(0); }
+    20%, 50% { transform: translateX(-33.5%); }
+    60%, 80% { transform: translateX(-67%); }
+}
+
+.notification {
+    display: flex;
+    margin: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px lightgray;
+}
+
+.slideshow {
+    width: 550px;
+    height: 430px;
+    position: relative;
+    border-radius: 20px;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    opacity: 0;
+    animation: slideShow 9s infinite;
+}
+
+.slideshow img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.slideshow img:nth-child(2) {
+    animation-delay: 3s;
+}
+
+.slideshow img:nth-child(3) {
+    animation-delay: 6s;
+}
+
+@keyframes slideShow {
+    0% {
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    30% {
+        opacity: 1;
+    }
+    40% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.notice-img img {
+    width: 450px;
+    margin-left: 50px;
+    border-radius: 20px;
+}
+
+.notification-box {
+    width: 400px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 15px;
+}
+
+.notification-box h3 {
+    margin: 0 150px 10px;
+    font-size: 18px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+}
+
+.notification-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 400px;  
+    overflow-y: auto;
+}
+
+.notification-list li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    cursor: pointer;
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+.notification-list li:hover {
+    background: #f1f1f1;
+}
+
+.notification-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notification-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+.notification-box2 {
+    width: 400px;
+    margin-left: 30px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 15px;
+}
+
+.notification-box2 h3 {
+    text-align: center;
+    margin: 0 150px 10px;
+    font-size: 18px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+}
+
+.notification-list2 {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 400px;  
+    overflow-y: auto;
+}
+
+.notification-list2 li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.notification-list2 li:hover {
+    background: #f1f1f1;
+}
+
+.notification-list2::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notification-list2::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+
+#categories {
+    font-family: Baskerville Old Face;
+    letter-spacing: 2px;
+    text-align: center;
+    margin: 60px 0;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    padding: 40px;
+}
+
+.category-grid a {
+    background: #FFF3D4;
+    padding: 40px;
+    border-radius: 20px;
+    color: black;
+    text-decoration: none;
+    font-size: 20px;
+    box-shadow: 8px 8px 5px grey;
+    transition: 0.3s;
+}
+
+.category-grid a:hover {
+    transform: scale(1.05);
+}
+
+.category-grid a img {
+    width: 100px;
+    height: 100px;
+}
+
+.footer {
+    background: whitesmoke;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+}
+
+.footer div {
+    display: grid;
+}
+
+.footer a {
+    font-size: 20px;
+    transition: 1.0s;
+    margin-top: 20px;
+}
+
+.footer a:hover {
+    font-size: 22px;
+}
+
+.footer h3 {
+    margin-bottom: 15px;
+}
+.user-menu {
+    
+    position: relative;
+    display: inline-block;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.user-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.arrow {
+    font-size: 12px;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    min-width: 140px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.user-dropdown a:hover {
+    background: #f2f2f2;
+}
+
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="navbar">
+    <div class="logo-area">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBUU5qNsL-36vlbYc2zBeaZvEKfacqHpN81klPbCX8Jw&s=10" alt="TN Logo">
+        <h2>GOVERNMENT OF<br>TAMIL NADU</h2>
+    </div>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+                {% if username %}
+<div class="user-menu">
+    <div class="user-trigger" onclick="toggleMenu()">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="user-icon">
+        <span class="user-name">{{ username }}</span>
+        <span class="arrow">▼</span>
+    </div>
+
+    <div class="user-dropdown" id="userDropdown">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+{% else %}
+<a href="/login" id="loginBtn">Login</a>
+{% endif %}
+        <a href="#categories">Services</a>
+        <a href="#">About</a>
+        <a href="/help">Help</a>
+        
+    </nav></header>
+   
+<a id="reg" href="/main_regi.html">Register/New user</a>
+    <p id="error"></p>
+  
+
+
+<!-- ===== SLIDER ===== -->
+<section class="slider">
+    <div class="slides">
+        <img src="https://lawbeat.in/sites/default/files/news_images/Tamil%20Nadu%20and%20SC.jpeg">
+        <img src="https://imgs.etvbharat.com/etvbharat/prod-images/23-06-2025/1200-675-24439322-483-24439322-1750680495323.jpg">
+        <img src="https://sc0.blr1.cdn.digitaloceanspaces.com/article/202008-uyngihlbnx-1720492197.jpeg">
+    </div>
+</section>
+
+<!-- ===== NOTIFICATION ===== -->
+<section class="notification">
+<div class="notification-box">
+    <h3>Latest News</h3>
+
+    <ul class="notification-list">
+    <li><a href="https://cms.tn.gov.in/cms_migrated/document/press_release/pr190226_e_438.pdf">🔔 Entrepreneurship Development and Innovation Institute</a></li>
+    <li><a href="https://cms.tn.gov.in/cms_migrated/document/press_release/pr190226_435.pdf">🔔 Social media message of Honble Chief Minister</a></li>
+    <li><a href="https://cms.tn.gov.in/cms_migrated/document/press_release/pr190226_1.jpg">🔔 Floral tributes to “Tamil Thaatha”by Honble Ministers</a></li>
+    <li><a href="https://cms.tn.gov.in/cms_migrated/document/press_release/pr180226_416.pdf">🔔 Social media message of CM of Tamil Nadu</a></li>
+    <li><a href="https://www.thehindu.com/news/cities/chennai/chennais-fourth-desalination-plant-at-perur-expected-to-be-commissioned-by-september/article70619990.ece">🔔 Chennai's Fourth Desalination Plant to function soon</a></li>
+    <li><a href="https://www.thehindu.com/news/cities/chennai/final-safety-audit-begins-for-chennai-metro-rail-phase-ii-stretch-from-poonamallee-to-vadapalani/article70620735.ece">🔔 Final safety audit begins for Chennai Metro Rail</a></li>
+    <li><a href="https://www.thehindu.com/news/cities/chennai/scientists-urge-tn-cm-stalin-to-withdraw-mamallan-reservoir-proposal/article70637762.ece">🔔 Scientists urge T.N. CM Stalin to withdraw Mamallan Reservoir proposal</a></li>
+    <li><a href="https://www.thehindu.com/news/cities/chennai/448-government-model-school-students-from-tamil-nadu-qualify-in-jee-mains/article70653182.ece#google_vignette">🔔 448 Government Model School students from Tamil Nadu qualify in JEE Mains</a></li>
+</ul>
+</div>
+<div class="notification-box2">
+    <h3>Notifications</h3>
+    <ul class="notification-list2">
+        <li>🔔 New message received</li>
+        <li>🔔 Your order has been shipped</li>
+        <li>🔔 Assignment deadline tomorrow</li>
+        <li>🔔 New comment on your post</li>
+        <li>🔔 Update available</li>
+        <li>🔔 Meeting at 4 PM</li>
+        <li>🔔 New login detected</li>
+        <li>🔔 Payment successful</li>
+    </ul>
+</div>
+    <div class="notice-img">
+        <div class="slideshow">
+            <img src="https://whl.tnsw.in/assets/images/govt-schemes/women-1.jpeg" alt="Image 1">
+            <img src="https://whl.tnsw.in/assets/images/govt-schemes/women-3.jpeg" alt="Image 2">
+            <img src="https://whl.tnsw.in/assets/images/govt-schemes/women-4.jpeg" alt="Image 3">
+        </div>
+    </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section id="categories">
+    <h1>CATEGORIES</h1>
+
+    <div class="category-grid">
+        <a href="/women"><img src="{{ url_for('static', filename='images/women-services.svg') }}" alt="Women Services"><br> Women Services</a>
+        <a href="/old_age"><img src="https://image2url.com/r2/bucket3/images/1768060115463-438e8066-3003-4118-b5cd-0b210effb09e.png"><br>Old Age Services</a>
+        <a href="/agri"><img src="https://image2url.com/r2/bucket1/images/1768060187965-325aeff0-9dde-497e-9911-69c65f35c733.png"><br>Agriculture</a>
+        <a href="/entrepreneurs"><img src="https://image2url.com/r2/bucket1/images/1768049744432-15d604de-f0cf-4823-9123-329bb70faec9.png"><br>Entrepreneurship</a>
+        <a href="/education"><img src="https://image2url.com/r2/bucket1/images/1768049854573-11ff4b5d-c020-4c94-9d1d-8e9fee4f29bc.png"><br>Education</a>
+        <a href="/general"><img src="{{ url_for('static', filename='images/general-services.svg') }}" alt="General Services"><br>General Services</a>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div>
+        <h3>Our Company</h3>
+        <a>About Us</a>
+        <a>Contact</a>
+        <a>Privacy Policy</a>
+    </div>
+
+    <div>
+        <h3>Quick Links</h3>
+        <a>FAQ</a>
+        <a>Careers</a>
+    </div>
+
+    <div>
+        <h3>Contact</h3>
+        <a>Anna Nagar West, Chennai</a>
+        <a>+91 91500 74448</a>
+        <a>tn.gov.in</a>
+    </div>
+</footer>
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("userDropdown");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// close dropdown if clicked outside
+document.addEventListener("click", function(e) {
+    const userMenu = document.querySelector(".user-menu");
+    if (userMenu && !userMenu.contains(e.target)) {
+        document.getElementById("userDropdown").style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

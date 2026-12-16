@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Senior Citizen Services</title> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f6efe6;
+            color: #333;
+        }
+
+        /* NAVBAR */
+       @media screen and (max-width: 600px) {
+    .navbar {
+        padding: 10px 20px;  /* Reduced padding for mobile to prevent overflow */
+    }
+    .nav-links {
+        margin-right: 0;  /* Removed large margin for better fit */
+    }
+    .nav-links a {
+        margin-left: 20px;  /* Adjusted spacing */
+        font-size: 16px;    /* Smaller font on mobile */
+    }
+    .logo-area img {
+        width: 50px;  /* Smaller logo on mobile */
+    }
+    .logo-area h2 {
+        font-size: 18px;  /* Adjusted text size */
+    }
+    .category-grid {
+        grid-template-columns: 1fr;  /* Single column on mobile for better scrolling */
+    }
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px;
+    z-index: 50;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-area h2 {
+    margin-left: 20px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.logo-area img {
+    z-index: 10;  /* Fixed: Added valid z-index value (lower than navbar's 50) */
+    width: 70px;
+    margin-right: 15px;
+}
+
+.nav-links {
+    margin-right: 200px;
+}
+
+.nav-links a {
+    margin-left: 40px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    font-size: 20px;
+}
+        /* HERO SECTION */
+        .hero {
+            margin-top:130px;
+            display: flex;
+            padding: 60px 40px;
+            background-color: #f6efe6;
+        }
+
+        .hero-text {
+            width: 100%;
+            margin-left: 80px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            margin-right: 200px;
+
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-right: 200px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+
+.slideshow {
+    width: 550px;
+    height: 430px;
+    position: relative;
+    border-radius: 20px;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    margin-right: 100px;
+    position: absolute;
+    opacity: 0;
+    animation: slideShow 12s infinite;
+}
+
+.slideshow img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.slideshow img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.slideshow img:nth-child(3) {
+    animation-delay: 8s;
+}
+
+@keyframes slideShow {
+    0% {
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    30% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.notice-img img {
+    width: 600px;
+    position: absolute;
+    margin-left: -100px;
+    margin-right: 200px;
+    border-radius: 20px;
+}
+        /* CATEGORIES */
+        .categories {
+            padding: 50px 40px;
+        }
+
+        .categories h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #e8dfd3;
+            padding: 20px;
+            border-radius: 10px;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+        .card h3 a{
+            text-decoration:none;
+            color: black;
+            transition: 0.5s;
+        }
+        .card:hover{
+            padding: 30px;
+
+        }
+        .card h3 {
+            margin-top: 0;
+        }
+        .card h3:hover{
+            font-size: 20px;
+            }
+        .user-menu {
+    
+    position: relative;
+    display: inline-block;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.user-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.arrow {
+    font-size: 12px;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    min-width: 140px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.user-dropdown a:hover {
+    background: #f2f2f2;
+}
+/* FOOTER */
+        .footer {
+    background: whitesmoke;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+}
+
+.footer div {
+    display: grid;
+}
+
+.footer a {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    transition: 1.0s;
+    margin-top: 20px;
+}
+
+.footer a:hover {
+    font-size: 22px;
+}
+
+.footer h4 {
+    margin-bottom: 15px;
+}
+    </style>
+</head>
+
+<body> 
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+    <div class="logo-area">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBUU5qNsL-36vlbYc2zBeaZvEKfacqHpN81klPbCX8Jw&s=10" alt="TN Logo">
+        <h2>GOVERNMENT OF<br>TAMIL NADU</h2>
+    </div>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+                {% if username %}
+                <div class="user-menu">
+                    <div class="user-trigger" onclick="toggleMenu()">
+                        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="user-icon">
+                        <span class="user-name">{{ username }}</span>
+                        <span class="arrow">▼</span>
+                    </div>
+    <div class="user-dropdown" id="userDropdown">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+{% else %}
+<a href="/">Login</a>
+{% endif %}
+        <a href="#categories">Services</a>
+        <a href="#">About</a>
+        <a href="#">Help</a>
+    </nav></header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>STRONGER TOGETHER:<br>TamilNadu Government Initiatives For Seniour Citizens</h1> 
+            <p>The Tamil Nadu Government has launched various initiatives to support seniour citizens by providing financial assistance,healthcare services, and social security. These welfare measures aim to improve the quality of life of the elderly,ensure their safety and dignity,and help them live independently. Trough these schemes, the government seeks to recognise the contributions of senior citizens and provide them with the care and support they deserve.
+                          </p>
+        </div>
+
+        <section class="slider">
+    <div class="notice-img">
+        <div class="slideshow">
+            <img src="https://image2url.com/r2/default/images/1771402289411-2dd49cf1-dbb5-467f-aeba-b964f07db320.jpg" alt="Image 1">
+            <img src="https://image2url.com/r2/default/images/1771402419088-185d065c-8158-4fd7-a0d2-86e2547221bb.webp">
+            <img src="https://image2url.com/r2/default/images/1771402568353-da41b5b0-7f92-42de-b92a-4353d3db8b73.png" alt="Image 3">  
+        </div>
+    </div>
+</section>
+    </section>
+
+    <!-- old age services CATEGORIES -->
+    <section class="categories">
+        <h2></h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <h3><a href="https://oap.tn.gov.in/">Old Age & Social Security Pension </a></h3>
+                <p>
+                    This portal is used to apply foe various pension schemes for elderly people in TamilNadu (Such as old age pension, disabled pension,widow pension). 
+                    
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.myscheme.gov.in/schemes/ignoapstn">Indira Gandhi National Old Age Pension Scheme</a></h3>
+                <p> Provides monthly financial assistance to elderly people who are economically weak and have no stable income. 
+
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tnsocialwelfare.tn.gov.in/">Old Age Homes</a></h3>
+                <p>
+                    Provides food,shelter and care for destitute senior citizens in government-supported old age homes.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tnesevai.tn.gov.in/">Destitute Old Age Pension</a></h3>
+                <p>
+                    Eligible senior citizens receive a monthly pension to support their livelihood.
+                    
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tncsc.tn.gov.in/">Chief Minister's Thayumaanavar Scheme</a></h3> 
+                <p> Under this scheme, ration items are delivered directly to the homes of senior citizens aged 70+ and differently ables peoples.
+
+                </p>
+            </div> 
+
+            <div class="card"> 
+                <h3><a href="https://salem.nic.in/anbucholai-scheme-for-senior-citizens-10-11-2025/">Anbucholai Day Care Centres</a></h3> 
+                <p> Anbucholai is a Senior Citizen Day Care Centre initiative launched by the Tamil Nadu Government under the Social Welfare & Women Empowerment Department.
+
+                                  </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tnesevai.co.in/">Senior Citizen Identity Card</a></h3> 
+                <p> Senior citizens can obtain a special ID card that serves for pension , medical concessions, and travel beneits.
+                   
+                </p>
+            </div> 
+
+             <div class="card">
+                <h3><a href="https://www.cmchistn.com/">Subsidized Medical Services In Government Hospitals </a></h3>
+                <p>  Through this scheme , subsidized medical services are provided in tamil nadu's government and expanelled hospitals.
+                     
+                                  </p>
+            </div>
+
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div>
+            <h4>Our Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Careers</a>
+        </div>
+
+        <div>
+            <h4>Contact</h4>
+            <p>Anna Nagar West, Chennai</p>
+            <p>+91 91500 74448</p>
+            <p>tn.gov.in</p>
+        </div>
+    </footer>
+    <script>
+function toggleMenu() {
+    const menu = document.getElementById("userDropdown");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// close dropdown if clicked outside
+document.addEventListener("click", function(e) {
+    const userMenu = document.querySelector(".user-menu");
+    if (userMenu && !userMenu.contains(e.target)) {
+        document.getElementById("userDropdown").style.display = "none";
+    }
+});
+</script>
+</body>
+</html>

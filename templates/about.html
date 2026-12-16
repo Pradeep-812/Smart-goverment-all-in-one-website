@@ -1,0 +1,344 @@
+	<!DOCTYPE html>
+	<html lang="en">
+	<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>About Us - Government of Tamil Nadu</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+
+	<style> 
+
+		body{
+			margin: 0;
+			padding-top:100px;
+			background:#f4f6f9;
+			font-family: Arial, sans-serif;
+		}
+
+
+	.navbar{
+		background: #ffffff; border-bottom: 1px solid #e2e8f0;  
+		position: fixed;
+	    top: 0;
+	    width: 100%;
+	    display: flex;
+	    justify-content: space-between;
+	    align-items: center;
+	    padding: 10px 50px;
+	    z-index: 50; 
+	}	
+
+	.logo{
+
+		display: flex;
+		align-items: center;
+	}	
+	.logo img{
+
+		width: 70px;
+		height: auto;
+		margin-right:15px ;
+	}
+	.logo h2{
+		margin-left: 20px;
+		text-align: center;
+		cursor: pointer;
+	}
+
+	.links{
+		margin-right: 200px;
+	}
+	.links a{
+		color: black;
+		transition: 0.3s;
+		text-decoration: none;
+		margin-left:40px;
+		font-size: 20px;
+
+	}
+	.links a:hover{
+		font-size: 22px;
+	}
+
+	.container{ 
+		margin-top: 20px;
+
+    }
+    .about-text h1{
+    	text-align: center;
+        font-size: 42px;
+    	margin-bottom: 20px;
+    	font-family: 'Playfair Display',serif;
+    	font-weight: 700;
+    }
+    .about-text p {
+    	line-height: 1.8;
+        font-size: 17px;
+        font-weight: 450;
+        font-family: revert;
+        
+    }
+    .about-text{
+    	width: 700px;
+    	padding-right: 40px;
+    }
+
+    .top-section{
+    	display: flex;
+    	justify-content: space-between;
+    	align-items: center;
+    	padding: 50px;
+    }
+
+    .about-image{
+    	width: 50%;
+    	border-radius: 15px;
+    	display: flex;
+    	justify-content: center;
+
+    }	
+
+    .about-image img{
+    	width: 100%;
+    	max-width: 400px;
+    	height: auto;
+    }
+    
+    .bottomsection{
+    	display: grid;
+    	justify-content: space-around;
+    	grid-template-columns: repeat(3, 400px);
+    	margin-bottom: 40px;
+		margin-left: 10px;
+        width: 80;
+
+    }
+    .bottomcard{
+    	background: #ffffff; border-bottom: 1px solid #e2e8f0;
+        overflow: hidden;
+    	border-radius: 15px;
+		
+    	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.80);
+        display: flex;
+        flex-direction: column;
+
+    }
+    .bottomcard p,
+    .bottomcard ul {
+    	margin-top: -10px;
+    	margin-bottom: 10px;
+        font-size: 15px;
+        line-height: 1.2;
+         }
+     .bottomcard ul{
+     	padding-left: 25px;
+     }    
+     .bottomcard li{
+     	margin-bottom: 8px;
+     }
+    .bottomcard h3,.card h3{
+    	margin-top: 10px;
+    	font-family: 'Playfair Display',serif ;
+    	font-size: 30px;
+    	font-weight: 600;
+    	margin-left: 20px;
+    }
+    .bottomcard img{
+    	width: 400px;
+        height: 250px;
+        object-fit: cover;
+        display: block;    	
+    }
+    
+    .info{
+    	display: flex;
+    	justify-content: space-between;
+    	gap: 30px;
+    	padding: 60px 80px;
+    	margin-bottom: 2px;
+    }
+    .card{
+    	background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    	width: 50%;
+    	border-radius:25px ;
+    	padding: 30px;
+    	box-shadow: 0 6px 18px rgba(0, 0, 0, .1); 
+    }
+    .card p,
+    .card ul {
+    	margin-bottom: 0px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .card ul{
+     	padding-left: 20px;
+     }    
+     .card li{
+     	margin-bottom: 10px;
+     }
+	 .cont{
+		padding: 30px;
+	 }
+  .footer {
+    background: whitesmoke;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+}
+
+    .footer div {
+       display: grid;
+}
+
+.footer a {
+    font-size: 20px;
+    transition: 1.0s;
+    margin-top: 20px;
+}
+
+.footer a:hover {
+    font-size: 22px;
+}
+
+.footer h3 {
+    margin-bottom: 15px;
+}
+
+	</style>
+	</head>
+	<body>
+		
+		<header class="navbar">
+			<div class="logo">
+				<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBUU5qNsL-36vlbYc2zBeaZvEKfacqHpN81klPbCX8Jw&s=10" alt="tnlogo">
+				<h2>GOVERNMENT OF<br>TAMILNADU</h2>
+			</div>	
+			<nav class="links">
+				<a href="" >Home</a>
+				<a href="">Services</a>
+				<a href="">Login</a>
+				<a href="">About</a>
+				<a href="">Help</a>
+			</nav>
+		</header>
+
+		<div class="container">
+			<div class="top-section">
+				<div class="about-text">
+					<h1>ABOUT US</h1>
+
+					<p>Our platform is developed to provide a centralized digital gateway for the citizens of Tamil Nadu to access various government schemes,  welfare programs, and essential public services. We aim to simplify the process of discovering and applying for  government benefits by presenting accurate and updated information in a structured and user-friendly manner.This initiative focuses on transparency, accessibility, and digital empowerment, ensuring that every citizen  especially those in rural 
+        and underrepresented communities  can easily understand and utilize the services made available by the Government of Tamil Nadu.</p>
+
+				</div>
+
+				<div class="about-image">
+					<img src="https://www.shutterstock.com/image-vector/gopuram-hindu-temple-icon-logo-260nw-2323781391.jpg" alt="image1"> 
+				</div>
+	</div>
+	</div>
+
+	<div class="info">
+		<div class="card">
+			<h3>Our Services</h3>
+			<p>The department offers a wide range of services, including:</p>
+			<ul>
+				<li>Providing detailed and updated information about welfare schemes offered by the Government Of Tamil Nadu</li>
+				<li>Offering clear instructions to help citizens through official government portals.</li>
+				<li>Organising schemes under categories such as women welfare, senior citizens, student and education, farmers, employment, and healthcare for easy navigation.</li>
+			</ul>
+		</div>
+		<div class="card">
+			<h3>Commitment to Citizens</h3>
+			<p>We are dedicated to serving the citizens of Tamil Nadu by providing accurate, transparent, and easily accessible information regarding government schemes and public services. Our platform is committed to promoting accountability, inclusivity, and digital empowerment by ensuring that essential information reaches every section of society. Through responsible content management, regular updates, and a citizen-centric approach, we strive to enhance public awareness and strengthen trust in governance. Our goal is to support informed decision-making and contribute to efficient and equitable service delivery across the state.</p>
+		</div>
+	</div>
+
+	<div class="bottomsection">
+		<div class="bottomcard">
+			<div class="bottomcardimage">
+			<img src="https://investingintamilnadu.com/DIGIGOV/themes/tnswp/images/prelogin-pages-images/policy-noti-images/Citizen_Guide.png" , alt="image2"></div>
+			<div class="cont">
+			<h3>Our Vision</h3>
+			<ul>
+				<li>To create a centralized digital platform for easy access to Tamil Nadu government schemes.</li>
+				<li>To promote digital accessibility for rural and underrepresented public welfare services.</li>
+				<li>To simplify the process of discovering and understanding public welfare services.</li>
+			</ul>
+			</div>
+		</div>
+
+		<div class="bottomcard">
+			<div class="bottomcardimage">
+			<img src="https://t4.ftcdn.net/jpg/05/91/40/35/360_F_591403512_PEzPMyJb6doUKJ8orEn5x3VtaZYmPPRw.jpg", alt="image3"></div> 
+			<div class="cont"> 
+			<h3>Our Mission</h3> 
+			<ul>
+				<li>To provide reliable and accessible public services.</li>
+                <li> To implement government schemes and policies efficiently.</li>
+                <li>To promote transparency, accountability, and integrity in governance.</li>
+			</ul></div>
+		</div>
+
+		<div class="bottomcard">
+			<div class="bottomcardimage">
+			<img src="https://www.majesticbookhouse.com/cdn/shop/files/rn-image_picker_lib_temp_b77407ad-6190-431e-bbd0-7522d7729e5c.jpg?v=1761317399", alt="image4"></div>
+			<div class="cont">
+			<h3>Our Objectives</h3>
+			<ul>
+				<li>Strengthen institutional capacity and administrative efficiency</li>
+                <li>Improve accessibility of government services for all citizens</li>
+                <li>Promote data-driven decision-making and digital transformation</li>
+			</ul></div>
+		</div>
+	</div>
+
+<footer class="footer">
+    <div>
+        <h3>Our Company</h3>
+        <p>About Us</p>
+        <p>Contact</p>
+        <p>Privacy Policy</p>
+    </div>
+
+    <div>
+        <h3>Quick Links</h3>
+        <p>FAQ</p>
+        <p>Careers</p>
+    </div>
+
+    <div>
+        <h3>Contact</h3>
+        <p>Anna Nagar West, Chennai</p>
+        <p>+91 91500 74448</p>
+        <p>tn.gov.in</p>
+    </div>
+</footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+	
+
+
+
+
+    
+
+
+
+
+
+
+
+
+	
+
+

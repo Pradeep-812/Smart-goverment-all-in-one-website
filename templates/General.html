@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tamil Nadu Women-Friendly Initiatives</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f6efe6;
+            color: #333;
+        }
+
+        /* NAVBAR */
+       @media screen and (max-width: 600px) {
+    .navbar {
+        padding: 10px 20px;  /* Reduced padding for mobile to prevent overflow */
+    }
+    .nav-links {
+        margin-right: 0;  /* Removed large margin for better fit */
+    }
+    .nav-links a {
+        margin-left: 20px;  /* Adjusted spacing */
+        font-size: 16px;    /* Smaller font on mobile */
+    }
+    .logo-area img {
+        width: 50px;  /* Smaller logo on mobile */
+    }
+    .logo-area h2 {
+        font-size: 18px;  /* Adjusted text size */
+    }
+    .category-grid {
+        grid-template-columns: 1fr;  /* Single column on mobile for better scrolling */
+    }
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px;
+    z-index: 50;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-area h2 {
+    margin-left: 20px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.logo-area img {
+    z-index: 10;  /* Fixed: Added valid z-index value (lower than navbar's 50) */
+    width: 70px;
+    margin-right: 15px;
+}
+
+.nav-links {
+    margin-right: 200px;
+}
+
+.nav-links a {
+    margin-left: 40px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    font-size: 20px;
+}
+        /* HERO SECTION */
+        .hero {
+            margin-top:130px;
+            display: flex;
+            padding: 60px 40px;
+            background-color: #f6efe6;
+        }
+
+        .hero-text {
+            width: 100%;
+            margin-left: 80px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            margin-right: 200px;
+
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-right: 200px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn-primary {
+            background-color: #000;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background-color: #ddd;
+            
+            border: none;
+            cursor: pointer;
+        }
+        .slideshow {
+    width: 550px;
+    height: 430px;
+    position: relative;
+    border-radius: 20px;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    margin-right: 100px;
+    position: absolute;
+    opacity: 0;
+    animation: slideShow 12s infinite;
+}
+
+.slideshow img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.slideshow img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.slideshow img:nth-child(3) {
+    animation-delay: 8s;
+}
+
+@keyframes slideShow {
+    0% {
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.notice-img img {
+    width: 600px;
+    position: absolute;
+    margin-left: -100px;
+    margin-right: 200px;
+    border-radius: 20px;
+}
+        /* CATEGORIES */
+        .categories {
+            padding: 50px 40px;
+        }
+
+        .categories h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .card {
+            background-color: #e8dfd3;
+            padding: 20px;
+            border-radius: 10px;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+        .card h3 a{
+            text-decoration: none;
+            color: black;
+        }
+        .card:hover{
+            padding: 30px;
+
+        }
+        .card h3 {
+            margin-top: 0;
+        }
+        /* FOOTER */
+        .footer {
+    background: whitesmoke;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+}
+
+.footer div {
+    display: grid;
+}
+
+.footer a {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    transition: 1.0s;
+    margin-top: 20px;
+}
+
+.footer a:hover {
+    font-size: 22px;
+}
+
+.footer h4 {
+    margin-bottom: 15px;
+}
+.user-menu {
+    
+    position: relative;
+    display: inline-block;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.user-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.arrow {
+    font-size: 12px;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    min-width: 140px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.user-dropdown a:hover {
+    background: #f2f2f2;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+    <div class="logo-area">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBUU5qNsL-36vlbYc2zBeaZvEKfacqHpN81klPbCX8Jw&s=10" alt="TN Logo">
+        <h2>GOVERNMENT OF<br>TAMIL NADU</h2>
+    </div>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+                {% if username %}
+                <div class="user-menu">
+                    <div class="user-trigger" onclick="toggleMenu()">
+                        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="user-icon">
+                        <span class="user-name">{{ username }}</span>
+                        <span class="arrow">▼</span>
+                    </div>
+    <div class="user-dropdown" id="userDropdown">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+{% else %}
+<a href="/">Login</a>
+{% endif %}
+        <a href="#categories">Services</a>
+        <a href="#">About</a>
+        <a href="#">Help</a>
+    </nav></header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Welcome to the General <br>Services Portal</h1>
+            <p>
+                This page provides easy access to essential government-related services for citizens. Our aim is to simplify the application process and help individuals apply for important identity documents and public services through proper guidance and support.
+                <br>Through this portal, users can get assistance for various government services such as PAN Card, Aadhaar, Voter ID, and other essential registrations required for official and personal purposes.
+            </p>
+        </div>
+
+        <section class="slider">
+    <div class="notice-img">
+        <div class="slideshow">
+            <img src="https://image2url.com/r2/default/images/1771401553750-8e98910e-9ecb-4d27-8422-eae4fb884609.webp" alt="Image 1">
+            <img src="https://image2url.com/r2/default/images/1771401626842-94433d03-77d7-47bf-bced-5f8e11ebd4cc.jpg" alt="Image 2">
+            <img src="https://image2url.com/r2/default/images/1771401934165-bb5697df-ff63-4c69-b2d2-171c95833df9.png" alt="Image 3">
+        </div>
+    </div>
+</section>
+    </section>
+
+    <!-- WOMEN CATEGORIES -->
+    <section class="categories">
+        <h2>GENERAL SERVICES CATEGORIES</h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <h3><a href="https://onlineservices.proteantech.in/paam/endUserRegisterContact.html">APPLY/DOWNLOAD PAN CARD</a></h3>
+                <p>
+                    Apply for a new PAN card or make corrections to existing PAN details easily.Support is also available for PAN reprint and Aadhaar–PAN linking.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://voters.eci.gov.in/form 6">APPLY/DOWNLOAD VOTER ID CARD</a></h3>
+                <p>
+                    Register for a new Voter ID and update or correct existing voter details. Assistance is provided for address change and e-EPIC download.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://uidai.gov.in/en/">APPLY/DOWNLOAD AADHAR CARD</a></h3>
+                <p>
+                    Apply for new Aadhaar enrollment and update personal details such as name, address, mobile number, and date of birth. Assistance is provided as per UIDAI guidelines.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.passportindia.gov.in/psp">APPLY PASSPORT</a></h3>
+                <p>
+                    Assistance for new passport application, reissue, renewal, and appointment booking.Guidance is provided as per Passport Seva and government verification procedures.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tnesevai.tn.gov.in/citizen/portallogin.aspx">APPLY/DOWNLOAD COMMUNITY CERTIFICATE</a></h3>
+                <p>
+                    Get assistance for applying income, community, nativity, and residence certificates. Applications are processed through official government portals only.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://sarathi.parivahan.gov.in/sarathiservice/stateSelectBean.do">APPLY/DOWNLOAD LLR/DRIVING LICENCE</a></h3>
+                <p>
+                    Support for learner license, driving license application, renewal, and downloads. Guidance is provided as per transport department rules.
+                </p>
+            </div>
+            <div class="card">
+                <h3><a href="https://chennaicorporation.gov.in/gcc/online-services/birth-death/">APPLY/DOWNLOAD BIRTH OR DEATH CERTIFICATE</a></h3>
+                <p>
+                    Assistance for applying new birth certificates and correcting existing birth records. Guidance is provided as per municipal and government registration rules.
+                </p>
+            </div>
+            <div class="card">
+                <h3><a href="https://tnurbanepay.tn.gov.in/PT_CPPaymentDetails.aspx">PAY PROPERTY TAX</a></h3>
+                <p>
+                    Assistance for checking, paying, and downloading property tax receipts online.Guidance is provided for property details verification and tax-related updates.
+                </p>
+            </div>
+            <div class="card">
+                <h3><a href="https://www.tnpds.gov.in/">APPLY FOR SMART RATION CARD</a></h3>
+                <p>
+                    Apply for new ration card and make changes such as adding or removing family members. Support is also available for address correction and smart card updates.
+                </p>
+            </div>
+            <div class="card">
+                <h3><a href="https://www.tnebltd.gov.in/BillStatus/billstatus.xhtml">EB BILL PAY/CHECK STATUS</a></h3>
+                <p>
+                    Assistance for checking and paying electricity bills through official portals.Support is also provided for consumer number verification and payment guidance.
+                </p>
+            </div>
+            <div class="card">
+                <h3><a href="https://eportal.incometax.gov.in/iec/foservices/">FILLING INCOME TAX</a></h3>
+                <p>
+                    Assistance for filing income tax returns and checking filing status online.Guidance is provided as per Income Tax Department rules and procedures.
+                </p>
+            </div>
+            <div class="card">
+                <h3><a href="#">APPLY/DOWNLOAD INCOME TAX</a></h3>
+                <p>
+                    Safe and affordable accommodation facilities for working women
+                    in cities and industrial areas.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div>
+            <h4>Our Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Careers</a>
+        </div>
+
+        <div>
+            <h4>Contact</h4>
+            <p>Anna Nagar West, Chennai</p>
+            <p>+91 91500 74448</p>
+            <p>tn.gov.in</p>
+        </div>
+    </footer>
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("userDropdown");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// close dropdown if clicked outside
+document.addEventListener("click", function(e) {
+    const userMenu = document.querySelector(".user-menu");
+    if (userMenu && !userMenu.contains(e.target)) {
+        document.getElementById("userDropdown").style.display = "none";
+    }
+});
+</script>
+</body>
+</html>

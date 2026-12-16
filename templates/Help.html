@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Question And Answers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+        .hero {
+            margin-top:95px;
+            padding: 60px 40px; 
+            background: radial-gradient(circle at top left, #f6fbd8 0%, transparent 40%),radial-gradient(circle at top right, #fdf3d3 0%, transparent 40%),radial-gradient(circle at bottom left, #f6fbd8 0%, transparent 40%),
+                        radial-gradient(circle at bottom right, #fdfbfb 0%, transparent 40%),
+                        linear-gradient(135deg, #fcfcf0, #fbf9fa);
+            height: 400px;
+        }
+
+        .hero-text {
+            width: 100%;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+      .container {
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 48px;
+    margin-bottom: 25px;
+    color: #333;
+  }
+
+  .search-container {
+    display: flex;
+    align-items: center;
+    width: 380px;              /* Bigger width */
+    padding: 12px 16px;        /* Bigger height */
+    border: 1px solid #ccc;
+    border-radius: 30px;
+    background-color: #fff;
+    margin: 0 auto;            /* Center below text */
+  }
+
+  .search-container input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+    margin-left: 10px;
+  }
+
+  .search-icon {
+    font-size: 16px;
+    color: #000;               /* Black icon */
+  }
+
+        /* NAVBAR */
+       @media screen and (max-width: 600px) {s
+    .navbar {
+        padding: 10px 20px;  /* Reduced padding for mobile to prevent overflow */
+    }
+    .nav-links {
+        margin-right: 0;  /* Removed large margin for better fit */
+    }
+    .nav-links a {
+        margin-left: 20px;  /* Adjusted spacing */
+        font-size: 16px;    /* Smaller font on mobile */
+    }
+    .logo-area img {
+        width: 50px;  /* Smaller logo on mobile */
+    }
+    .logo-area h2 {
+        font-size: 18px;  /* Adjusted text size */
+    }
+    .category-grid {
+        grid-template-columns: 1fr;  /* Single column on mobile for better scrolling */
+    }
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px;
+    z-index: 50;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-area h2 {
+    margin-left: 20px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.logo-area img {
+    z-index: 10;  /* Fixed: Added valid z-index value (lower than navbar's 50) */
+    width: 70px;
+    margin-right: 15px;
+}
+
+.nav-links {
+    margin-right: 200px;
+}
+
+.nav-links a {
+    margin-left: 40px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    font-size: 20px;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #f6e9c9;
+}
+
+.faq {
+  padding: 60px 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.conatiner h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+
+  padding: 24px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.icon {
+  width: 42px;
+  position: absolute;
+  height: 42px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.purple { background: #7c6ae6; }
+.pink   { background: #ff8bd3; }
+.blue   { background: #5b8cff; }
+.green  { background: #5fd3a6; }
+.orange { background: #ffb156; }
+.teal   { background: #4fd1c5; }
+
+.card h3 {
+  font-size: 15px;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.card h4 {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #555;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+#ques{
+    font-weight: bold;
+}
+.logos {
+  margin-top: 50px;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.5;
+  font-weight: 600;
+}
+
+.footer {
+    background: whitesmoke;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+}
+
+.footer div {
+    display: grid;
+}
+
+.footer a {
+    font-size: 20px;
+    transition: 1.0s;
+    margin-top: 20px;
+}
+
+.footer a:hover {
+    font-size: 22px;
+}
+
+.footer h3 {
+    margin-bottom: 15px;
+}
+.user-menu {
+    
+    position: relative;
+    display: inline-block;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.user-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.arrow {
+    font-size: 12px;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    min-width: 140px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.user-dropdown a:hover {
+    background: #f2f2f2;
+}
+</style>
+
+<body> 
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+    <div class="logo-area">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBUU5qNsL-36vlbYc2zBeaZvEKfacqHpN81klPbCX8Jw&s=10" alt="TN Logo">
+        <h2>GOVERNMENT OF<br>TAMIL NADU</h2>
+    </div>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+                {% if username %}
+                <div class="user-menu">
+                    <div class="user-trigger" onclick="toggleMenu()">
+                        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="user-icon">
+                        <span class="user-name">{{ username }}</span>
+                        <span class="arrow">▼</span>
+                    </div>
+    <div class="user-dropdown" id="userDropdown">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+{% else %}
+<a href="/">Login</a>
+{% endif %}
+        <a href="#categories">Services</a>
+        <a href="#">About</a>
+        <a href="/help">Help</a>
+    </nav></header> 
+
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>How Can We<br>Help You?</h1> 
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="search" placeholder="Search">
+            </div>
+        </div>
+
+
+    </section>
+
+
+    <section class="faq">
+  <div class="container">
+    <h1>Frequently Asked Questions (FAQs)</h1>
+    <p class="subtitle">
+      The FAQ section is regularly updated to reflect the latest policies and services.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon purple"></div>
+        <h3>DRAGON</h3>
+        <h4>Chief</h4>
+        <p id="ques">
+          How can I apply for services offered by the Department of Citizen Services?</p>
+          <p>
+          Ans. Citizens can apply for services through the official portal by registering
+          with a valid mobile number or email ID and completing the online application form.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon pink"></div>
+        <h3>Sally Sprinkle</h3>
+        <h4>City Manager</h4>
+        <p id="ques">
+          What documents are required to apply for services?
+          </p><p>
+          Ans. When we began building this colony, I was skeptical about how we could
+          make the right bugs would find us to join. Namely, my expert solution
+          embedded all my expectations.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon blue"></div>
+        <h3>Dev Doodberg</h3>
+        <h4>Office Manager</h4>
+        <p id="ques">
+          How can I track the status of my application?
+          </p><p>
+          Ans. Application status can be tracked online using the application reference
+          number through the “Track Application Status” option available on the website.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon green"></div>
+        <h3>Wanda Wingston</h3>
+        <h4>Network Architect</h4>
+        <p id="ques">
+          How long does it take to process an application?
+          </p><p>
+          Ans. Processing timelines depend on the type of service. Estimated timelines
+          are displayed for each service and efforts are made to deliver services within
+          the stipulated time.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon orange"></div>
+        <h3>Carl Casterella</h3>
+        <h4>Head of Ground</h4>
+        <p id="ques">
+          What should I do if my application is rejected?
+          </p><p>
+          Ans. If an application is rejected, the reason for rejection will be communicated.
+          Citizens may reapply after correcting the issues or submit a grievance for further clarification.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon teal"></div>
+        <h3>Clara Chrysalis</h3>
+        <h4>Communication Director</h4>
+        <p id="ques">
+          Who can I contact for technical support?
+          </p><p>
+          Ans. For technical issues related to the website or online services,
+          citizens may contact the official helpline or email support provided on the Contact Us section.
+        </p>
+      </div>
+    </div>
+
+    <div class="logos">
+      <span>Logipsum</span>
+      <span>Logipsum</span>
+      <span>Logipsum</span>
+      <span>Logipsum</span>
+    </div>
+  </div>
+</section>
+
+
+    <!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div>
+        <h3>Our Company</h3>
+        <a>About Us</a>
+        <a>Contact</a>
+        <a>Privacy Policy</a>
+    </div>
+
+    <div>
+        <h3>Quick Links</h3>
+        <a>FAQ</a>
+        <a>Careers</a>
+    </div>
+
+    <div>
+        <h3>Contact</h3>
+        <a>Anna Nagar West, Chennai</a>
+        <a>+91 91500 74448</a>
+        <a>tn.gov.in</a>
+    </div>
+</footer>
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("userDropdown");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// close dropdown if clicked outside
+document.addEventListener("click", function(e) {
+    const userMenu = document.querySelector(".user-menu");
+    if (userMenu && !userMenu.contains(e.target)) {
+        document.getElementById("userDropdown").style.display = "none";
+    }
+});
+</script>
+</body>
+</html>

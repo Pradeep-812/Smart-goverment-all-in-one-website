@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tamil Nadu Agriculture Initiatives</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f6efe6;
+            color: #333;
+        }
+
+        /* NAVBAR */
+       @media screen and (max-width: 600px) {s
+    .navbar {
+        padding: 10px 20px;  /* Reduced padding for mobile to prevent overflow */
+    }
+    .nav-links {
+        margin-right: 0;  /* Removed large margin for better fit */
+    }
+    .nav-links a {
+        margin-left: 20px;  /* Adjusted spacing */
+        font-size: 16px;    /* Smaller font on mobile */
+    }
+    .logo-area img {
+        width: 50px;  /* Smaller logo on mobile */
+    }
+    .logo-area h2 {
+        font-size: 18px;  /* Adjusted text size */
+    }
+    .category-grid {
+        grid-template-columns: 1fr;  /* Single column on mobile for better scrolling */
+    }
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #ffffff; border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px;
+    z-index: 50;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-area h2 {
+    margin-left: 20px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.logo-area img {
+    z-index: 10;  /* Fixed: Added valid z-index value (lower than navbar's 50) */
+    width: 70px;
+    margin-right: 15px;
+}
+
+.nav-links {
+    margin-right: 200px;
+}
+
+.nav-links a {
+    margin-left: 40px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    font-size: 20px;
+}
+        /* HERO SECTION */
+        .hero {
+            margin-top:130px;
+            display: flex;
+            padding: 60px 40px;
+            background-color: #f6efe6;
+        }
+
+        .hero-text {
+            width: 100%;
+            margin-left: 80px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            margin-right: 200px;
+
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-right: 200px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+
+.slideshow {
+    width: 550px;
+    height: 430px;
+    position: relative;
+    border-radius: 20px;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    margin-right: 100px;
+    position: absolute;
+    opacity: 0;
+    animation: slideShow 12s infinite;
+}
+
+.slideshow img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.slideshow img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.slideshow img:nth-child(3) {
+    animation-delay: 8s;
+}
+
+@keyframes slideShow {
+    0% {
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+
+.notice-img img {
+    width: 600px;
+    position: absolute;
+    margin-left: -100px;
+    margin-right: 200px;
+    border-radius: 20px;
+}
+        /* CATEGORIES */
+        .categories {
+            padding: 50px 40px;
+        }
+
+        .categories h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #e8dfd3;
+            padding: 20px;
+            border-radius: 10px;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+        .card h3 a{
+            text-decoration:none;
+            color: black;
+            transition: 0.5s;
+        }
+        .card:hover{
+            padding: 30px;
+
+        }
+        .card h3 {
+            margin-top: 0;
+        }
+        .card h3:hover{
+            font-size: 20px;
+            }
+        .user-menu {
+    
+    position: relative;
+    display: inline-block;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.user-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.arrow {
+    font-size: 12px;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    min-width: 140px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.user-dropdown a:hover {
+    background: #f2f2f2;
+}
+/* FOOTER */
+        .footer {
+    background: whitesmoke;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+}
+
+.footer div {
+    display: grid;
+}
+
+.footer a {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    transition: 1.0s;
+    margin-top: 20px;
+}
+
+.footer a:hover {
+    font-size: 22px;
+}
+
+.footer h4 {
+    margin-bottom: 15px;
+}
+    </style>
+</head>
+
+<body> 
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+    <div class="logo-area">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBUU5qNsL-36vlbYc2zBeaZvEKfacqHpN81klPbCX8Jw&s=10" alt="TN Logo">
+        <h2>GOVERNMENT OF<br>TAMIL NADU</h2>
+    </div>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+                {% if username %}
+                <div class="user-menu">
+                    <div class="user-trigger" onclick="toggleMenu()">
+                        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" class="user-icon">
+                        <span class="user-name">{{ username }}</span>
+                        <span class="arrow">▼</span>
+                    </div>
+    <div class="user-dropdown" id="userDropdown">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+{% else %}
+<a href="/">Login</a>
+{% endif %}
+        <a href="#categories">Services</a>
+        <a href="#">About</a>
+        <a href="#">Help</a>
+    </nav></header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Empowering The Hands That Feed US:<br>Farmer's Welfare Schemes Of Tamil Nadu</h1> 
+            <p>TamilNadu Government offers various agriculture welfare schemes to support farmers through financial assistance,subsidies,crop insurance,free electricity,and modern farming equipment.These initiatives aim to improve farmer's income,reduce risks caused by natural calamities , abd promte sustainable agricultural development across the state.This page provides easy to understand to help farmers access the beefits available to them.
+
+                          </p>
+        </div>
+
+        <section class="slider">
+    <div class="notice-img">
+        <div class="slideshow">
+            <img src="https://image2url.com/r2/default/images/1771388549636-c86b357e-2d52-417b-8c5f-d0779b8dc287.webp" alt="Image 1">
+            <img src="https://image2url.com/r2/default/images/1771388929578-7fbf5303-e4d1-456e-ae24-2debb69f71ce.jpg" alt="Image 2">
+            <img src="https://image2url.com/r2/default/images/1771392198436-3e134254-7e04-406d-9bda-455a9710f73d.png" alt="Image 3">  
+        </div>
+    </div>
+</section>
+    </section>
+
+    <!-- Agri CATEGORIES -->
+    <section class="categories">
+        <h2>AGRICULTURE CATEGORIES</h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <h3><a href="https://pmfby.gov.in/">Crop Insurance Scheme</a></h3>
+                <p>
+                   Help farmers protect their crops against damage from natural calamities with a large allocated premium subsidy.   
+                    
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://en.wikipedia.org/wiki/Uzhavar_Santhai">Uzhavar Sandhai(Farmer Markets)</a></h3>
+                <p>
+                    Promotes direct selling of farm produce by farmers to consumers to avoid middlemen and get better prices.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://tnagriculture.in/common_portal/list/value_addition_centres">Value-Addition Centres Subsidy Scheme</a></h3>
+                <p>
+                    Provides sbsisidies to set up value-addition and processsing units for agricultural produce ,with extra benefit for SC/ST farmers and farm women.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://karur.nic.in/mannuyir-kaathu-mannuyir-kaappom-scheme">Mannuyir Kaathu Mannuyir Kaapom(Soil Conservation)</a></h3>
+                <p>
+                    Supports soil health  and soil conservation activities across farmland for sustainable agriculture .
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://www.tnagrisnet.tn.gov.in/people_app/GoScheme">Agricultural Crop Cultivation Scheme</a></h3> 
+                <p> Financial support and subsidies to promote farm mechanism (machinery and equipment) to improve productivity.
+                    
+                </p>
+            </div> 
+
+            <div class="card"> 
+                <h3><a href="https://www.tnagrisnet.tn.gov.in/home/schemes/">Alternate Crop Cultivation Scheme</a></h3> 
+                <p> 
+                   Encourages cultivation of pulses,oilseeds,and millets with targeted support to cover large farming areas.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3><a href="https://soilhealth.dac.gov.in">Soil Health Card Scheme</a></h3> 
+                <p>
+                   Provides soil testing and recommendations on fertilizers to improve soil fertility.
+                </p>
+            </div> 
+
+             <div class="card">
+                <h3><a href="https://www.agrimark.tn.gov.in/Infra/fpo">Farmer Producer Organisation (FPO) Scheme</a></h3>
+                <p>
+                   Encourages farmers to form groups for better marketing and income.
+                </p>
+            </div>
+
+
+             <div class="card">
+                <h3><a href="https://www.tnebltd.gov.in/agrifreeservice">Free or Subsidised Agricultural Electricity </a></h3>
+                <p>
+                   Providing free or heavily subsidised electricity connections for irrigation and other agricultural activities.
+                </p>
+            </div>
+
+             <div class="card">
+                <h3><a href="https://oap.tn.gov.in/cmupt/">Chief Minister's Farmers Assistance Scheme</a></h3>
+                <p>
+                   Financial assistance to farmers for cultivation expenses.   
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div>
+            <h4>Our Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Careers</a>
+        </div>
+
+        <div>
+            <h4>Contact</h4>
+            <p>Anna Nagar West, Chennai</p>
+            <p>+91 91500 74448</p>
+            <p>tn.gov.in</p>
+        </div>
+    </footer>
+    <script>
+function toggleMenu() {
+    const menu = document.getElementById("userDropdown");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// close dropdown if clicked outside
+document.addEventListener("click", function(e) {
+    const userMenu = document.querySelector(".user-menu");
+    if (userMenu && !userMenu.contains(e.target)) {
+        document.getElementById("userDropdown").style.display = "none";
+    }
+});
+</script>
+</body>
+</html>
